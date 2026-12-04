@@ -1,4 +1,6 @@
 package tn.esprit.autoloc.service;
+import tn.esprit.autoloc.domain.StatutVehicule;
+import java.math.BigDecimal;
 
 import java.util.List;
 import tn.esprit.autoloc.domain.Vehicule;
@@ -20,4 +22,14 @@ public interface IVehiculeService {
     Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
 
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+
+    List<Vehicule> findByMarque(String marque);
+
+    List<Vehicule> findByMarqueContaining(String texte);
+
+    List<Vehicule> findByTarifSuperieurA(BigDecimal tarif);
+
+    List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
+
+    List<Vehicule> findDisponiblesParTarifCroissant();
 }

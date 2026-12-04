@@ -1,4 +1,6 @@
 package tn.esprit.autoloc.service;
+import tn.esprit.autoloc.domain.StatutVehicule;
+import java.math.BigDecimal;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -124,5 +126,30 @@ public class VehiculeServiceImpl implements IVehiculeService {
                 throw new DuplicateResourceException("Cette immatriculation est deja utilisee par un autre vehicule");
             }
         }
+    }
+
+    @Override
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueContaining(String texte) {
+        return vehiculeRepository.findByMarqueContaining(texte);
+    }
+
+    @Override
+    public List<Vehicule> findByTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public List<Vehicule> findDisponiblesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
     }
 }

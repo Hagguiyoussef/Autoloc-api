@@ -1,4 +1,5 @@
 package tn.esprit.autoloc.service;
+import java.time.LocalDate;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -30,5 +31,11 @@ public class ReservationServiceImpl implements IReservationService {
             throw new ResourceNotFoundException("Client", idClient);
         }
         return reservationMapper.toResponseList(reservationRepository.findByClientIdClient(idClient));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> findByDateDebutApres(LocalDate date) {
+        return reservationMapper.toResponseList(reservationRepository.findByDateDebutAfter(date));
     }
 }
