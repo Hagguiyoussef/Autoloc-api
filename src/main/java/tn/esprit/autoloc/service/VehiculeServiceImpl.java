@@ -1,4 +1,5 @@
 package tn.esprit.autoloc.service;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import java.math.BigDecimal;
 
@@ -151,5 +152,21 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public List<Vehicule> findDisponiblesParTarifCroissant() {
         return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<VehiculeDto> getVehiculesDtoByAgence(Long idAgence) {
+        if (!agenceRepository.existsById(idAgence)) {
+            throw new ResourceNotFoundException("Agence", idAgence);
+        }
+        return vehiculeRepository.getVehiculesDtoByAgence(idAgence);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        if (!agenceRepository.existsById(idAgence)) {
+            throw new ResourceNotFoundException("Agence", idAgence);
+        }
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
     }
 }

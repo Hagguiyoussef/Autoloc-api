@@ -1,4 +1,5 @@
 package tn.esprit.autoloc.service;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import java.math.BigDecimal;
 
@@ -32,4 +33,8 @@ public interface IVehiculeService {
     List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
 
     List<Vehicule> findDisponiblesParTarifCroissant();
+
+    List<VehiculeDto> getVehiculesDtoByAgence(Long idAgence);
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
 }

@@ -1,4 +1,5 @@
 package tn.esprit.autoloc.web.controller;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -77,5 +78,25 @@ public class VehiculeController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         vehiculeService.deleteById(id);
+    }
+
+    @Operation(summary = "Afficher les véhicules d'une agence avec VehiculeDto")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste retournée"),
+            @ApiResponse(responseCode = "404", description = "Agence introuvable")
+    })
+    @GetMapping("/agence-dto/{idAgence}")
+    public List<VehiculeDto> getVehiculesDtoByAgence(@Parameter(description = "Identifiant de l'agence") @PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesDtoByAgence(idAgence);
+    }
+
+    @Operation(summary = "Afficher les véhicules d'une agence donnée (entités)")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste retournée"),
+            @ApiResponse(responseCode = "404", description = "Agence introuvable")
+    })
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@Parameter(description = "Identifiant de l'agence") @PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
     }
 }
